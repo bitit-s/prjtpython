@@ -48,10 +48,3 @@ def deletesport(request, sport_id):
         acteur = Sport.objects.get(id=sport_id)
         acteur.delete()
     return redirect('listesport')
-
-def searchsport(request):  
-    mot=request.GET.get('mot')
-    sports=Sport.objects.filter(
-        Q(nom__icontains=mot) | Q(niveau__nom__icontains=mot)
-    )
-    return render(request,'listesport.html',{'sports':sports})

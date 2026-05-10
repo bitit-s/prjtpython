@@ -45,10 +45,3 @@ def deletecoach(request, coach_id):
         coach = Coach.objects.get(id=coach_id)
         coach.delete()
     return redirect('listcoach')
-
-def searchcoach(request):
-    mot=request.GET.get('mot')
-    coaches=Coach.objects.filter(
-        Q(nom__icontains=mot) | Q(specialite__icontains=mot)
-    )
-    return render(request,'listecoach.html',{'coaches':coaches})
