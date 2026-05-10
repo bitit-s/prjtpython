@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block container %}
+<div class="container mt-4">
+    <h1>Ajouter un coach</h1>
+    <form method="post" class="mt-3">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="nom" class="form-label">Nom</label>
+            <input type="text" class="form-control" id="nom" name="nom" required>
+        </div>
+        <div class="mb-3">
+            <label for="prenom" class="form-label">Prénom</label>
+            <input type="text" class="form-control" id="prenom" name="prenom" required>
+        </div>
+        <div class="mb-3">
+            <label for="specialite" class="form-label">Spécialité</label>
+            <input type="text" class="form-control" id="specialite" name="specialite" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+</div>
+{% endblock container %}

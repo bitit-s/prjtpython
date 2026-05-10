@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block container %}
+<div class="container mt-4">
+	<h1>Liste des adherants</h1>
+	<form method="GET" action="{% url 'listesport' %}" class="mb-3">
+		<input type="text" name="search" class="form-control" placeholder="Cherchez par nom ou niveau" value="{{ request.GET.search }}">
+	</form>
+	<table class="table">
+		<thead>
+			<tr>
+				<th scope="col">ID</th>
+				<th scope="col">Nom</th>
+				<th scope="col">Coach</th>
+				<th scope="col">Horaires</th>
+				<th scope="col">Niveau</th>
+				{% if request.user.is_staff %}
+				<th scope="col">Actions</th>
+				{% endif %}
+			</tr>
+		</thead>
+		<tbody>
+			{% for sport in sports %}
+			<tr>
+				<th scope="row">{{ sport.id }}</th>
+				<td>{{ sport.nom }}</td>
+				<td>{{ sport.coach }}</td>
+				<td><span class="badge bg-primary">{{ sport.horaires }}</span></td>
+				<td>
+					{% if sport.niveau.nom == 'expert' %}
+						<span class="text-danger">{{ sport.niveau }}</span>
+					{% elif sport.niveau.nom == 'debutant' %}
+						<span class="text-success">{{ sport.niveau }}</span>
+					{% else %}
+						{{ sport.niveau }}
+					{% endif %}
+				</td>
+				{% if request.user.is_staff %}
+				<td> 
+					<a href="{% url 'editsport' sport.id %}" class="btn btn-sm btn-primary">Modifier</a>
+					<a href="{% url 'deletesport' sport.id %}" class="btn btn-sm btn-danger">Supprimer</a>
+				</td>
+				{% endif %}
+			</tr>
+			{% empty %}
+			<tr>
+				<td colspan="6" class="text-center">Aucun sport trouvé.</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+{% endblock %}
+

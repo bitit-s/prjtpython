@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titre %}liste des coaches{% endblock titre %}
+{% block container %}
+
+<form method="GET" action="{% url 'listcoach' %}">
+    <input type="text" name="search" placeholder="Cherchez par nom ou spécialité" value="{{ request.GET.search }}">
+    <button type="submit">Cherchez</button>
+</form>
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>Nom</th>
+        <th>prenom</th>
+        <th>specialite</th>
+        {%if request.user.is_staff %}
+        <th>Actions</th>
+        {% endif %}
+    </tr>
+    {% for k in coaches %}
+    <tr>
+        <td>{{ k.nom }}</td>
+        <td>{{ k.prenom }}</td>
+        <td>{{ k.specialite }}</td>
+        <td>
+            {% if request.user.is_staff %}
+            <a href="{% url 'editcoach' k.id %}" class="btn btn-sm btn-primary">Modifier</a>
+            <a href="{% url 'deletecoach' k.id %}" class="btn btn-sm btn-danger">Supprimer</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock container %}
